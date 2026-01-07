@@ -5,7 +5,7 @@ import path from "path";
 import { PNG } from "pngjs";
 import pixelmatch from "pixelmatch";
 
-// Core configuration
+// Core configuration...
 const AUTH = { username: "webDest", password: "pgDjUXIdKUrxoeyh0bRT" };
 const VIEWPORT = { width: 1280, height: 800 };
 
