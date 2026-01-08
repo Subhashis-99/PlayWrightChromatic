@@ -1,27 +1,23 @@
-import "@chromatic-com/playwright"; // patch Page at runtime
-import { test } from "@playwright/test";
+// tests/dev-header-chromatic.spec.ts
+import { test, expect } from "@playwright/test";
+import "@chromatic-com/playwright"; // <-- important: this injects chromaticSnapshot
 
-test("DEV – Header visual snapshot", async ({ browser }) => {
+test("DEV header snapshot", async ({ browser }) => {
   const context = await browser.newContext({
     httpCredentials: { username: "webDest", password: "pgDjUXIdKUrxoeyh0bRT" },
   });
 
   const page = await context.newPage();
-
   await page.goto("https://centrum-en-gb.web-dest.eip.dev.haleon.com/", {
     waitUntil: "domcontentloaded",
     timeout: 60000,
   });
 
-  const cookieBtn = page.getByRole("button", { name: /accept/i });
-  if (await cookieBtn.isVisible({ timeout: 5000 }).catch(() => false)) {
-    await cookieBtn.click();
-  }
-
   const header = page.locator("header");
-  await header.waitFor({ state: "visible", timeout: 60000 });
+  await expect(header).toBeVisible();
 
-  // ✅ Cast to any to satisfy TypeScript
+  // ✅ Take a Chromatic snapshot
+  // Only works when running via `npx chromatic --playwright`
   await (page as any).chromaticSnapshot("DEV - Header");
 
   await context.close();
