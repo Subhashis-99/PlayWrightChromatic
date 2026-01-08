@@ -1,10 +1,28 @@
-import { test, expect } from "@chromatic-com/playwright";
+import "@chromatic-com/playwright"; // patch Page at runtime
+import { test } from "@playwright/test";
 
-test("Simple Chromatic test with UI change", async ({ page }) => {
-  await page.goto("https://google.com");
+test("DEV – Header visual snapshot", async ({ browser }) => {
+  const context = await browser.newContext({
+    httpCredentials: { username: "webDest", password: "pgDjUXIdKUrxoeyh0bRT" },
+  });
 
-  await expect(page.locator("h1")).toHaveText("Example Domain");
+  const page = await context.newPage();
 
-  // Wait so Chromatic snapshot captures the change
-  await page.waitForTimeout(500);
+  await page.goto("https://centrum-en-gb.web-dest.eip.dev.haleon.com/", {
+    waitUntil: "domcontentloaded",
+    timeout: 60000,
+  });
+
+  const cookieBtn = page.getByRole("button", { name: /accept/i });
+  if (await cookieBtn.isVisible({ timeout: 5000 }).catch(() => false)) {
+    await cookieBtn.click();
+  }
+
+  const header = page.locator("header");
+  await header.waitFor({ state: "visible", timeout: 60000 });
+
+  // ✅ Cast to any to satisfy TypeScript
+  await (page as any).chromaticSnapshot("DEV - Header");
+
+  await context.close();
 });
