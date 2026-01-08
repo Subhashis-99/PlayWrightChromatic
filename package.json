@@ -2,8 +2,11 @@
   "name": "playwrightchromatic",
   "version": "1.0.0",
   "description": "",
+  "type": "module",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test:e2e": "npx playwright test"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -13,6 +16,7 @@
     "@types/node": "^25.0.3",
     "@types/pixelmatch": "^5.2.6",
     "@types/pngjs": "^6.0.5",
+    "chromatic": "^13.3.5",
     "pixelmatch": "^7.1.0",
     "pngjs": "^7.0.0"
   }
